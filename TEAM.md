@@ -1,7 +1,7 @@
 # TEAM · Track 5 · Day 03
 
-- **Tên nhóm**
-- **Lớp**
+- **Tên nhóm**: Nhom1B
+- **Lớp** : L3 - Track 5
 
 ## Thành viên và mảng trong Lab 3
 
@@ -9,8 +9,9 @@
 
 | STT | Tên GitHub | Họ và tên (bản riêng) | MSSV (bản riêng) | Mảng trong lab | Phần việc phụ trách |
 |---:|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
+| 1 | congcoderht | Trương Việt Công | 2A202603585 |Quan sát viên & Vận hành  | |
+| 2 | thangdktd | Nguyễn Hồng Thắng | 2A202603829 | Mảng kỹ thuật |  |
+| 3 | rollingthunder02 | Nguyễn Thế Hoàng | 2A202603718 | Mảng nghiệp vụ | |
 
 ## Vai trong ba ca
 
@@ -26,9 +27,23 @@ Vai đổi sau mỗi ca: **dẫn** (giữ nhịp, giữ câu hỏi), **ghi** (đ
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được. Bài viết cá nhân nộp riêng trên LMS.
 
-### @ten-github
+###  @congcoderht
 
 - **Phần tôi đã đóng góp**
 - **Điều tôi học được**
+
+### @thangdktd
+
+- **Phần tôi đã đóng góp**
+- **Điều tôi học được**
+
+
+### @rollingthunder02
+
+- **Phần tôi đã đóng góp**
+- **Điều tôi học được**
+
+
+
 
 Fork của bài lab hiển thị công khai. Dùng tên GitHub và để trống hai cột họ tên, MSSV trong bản đẩy lên fork. Nếu lớp cần các thông tin này, điền vào bản riêng và gửi qua kênh do giảng viên chỉ định.
