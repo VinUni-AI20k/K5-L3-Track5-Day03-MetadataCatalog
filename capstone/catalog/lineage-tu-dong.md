@@ -29,4 +29,4 @@ flowchart LR
 
 > Ghi ít nhất một khác biệt giữa sơ đồ này và sơ đồ vẽ tay, và vì sao công cụ không thấy (hoặc vì sao nhóm vẽ sai). Có thể ghi ở đây hoặc ở mục cuối của `lineage-doanh-thu-theo-kenh.md`.
 
--
+- Khác biệt chính: `lineage-tu-dong.md` thiếu cạnh `su_kien_ung_dung --> chuyen_di` so với bản vẽ tay `lineage-doanh-thu-theo-kenh.md`. Lý do: công cụ `scripts/lineage.py` chỉ đọc các câu lệnh SQL trong `du-lieu/sql/0*.sql`, không thấy được bước ứng dụng đặt xe gộp nhật ký sự kiện (`su_kien_ung_dung`) thành bảng `chuyen_di` diễn ra ngoài SQL.

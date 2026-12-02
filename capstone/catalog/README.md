@@ -21,8 +21,8 @@ Quy tắc, kiểm tra tự động sẽ báo lỗi nếu sai:
 | doanh_thu_theo_kenh | Tổng hợp số chuyến hoàn thành và doanh thu theo từng ngày và từng kênh | Trưởng khối Tài chính | Steward dữ liệu doanh thu | Trưởng Data Engineering | Không | ngay, kenh, so_chuyen, doanh_thu_vnd | du-lieu/sql/03_doanh_thu_theo_kenh.sql |
 | dashboard_doanh_thu | Dữ liệu dashboard doanh thu theo tuần và phần trăm thay đổi so với tuần trước | Trưởng nhóm Phân tích kinh doanh | Steward dữ liệu doanh thu | Trưởng Data Engineering | Không | tuan_bat_dau, kenh, doanh_thu_vnd, thay_doi_pct | du-lieu/sql/04_dashboard_doanh_thu.sql |
 | phan_bo_ngan_sach | Tỷ lệ phân bổ ngân sách quảng cáo Marketing theo doanh thu tuần gần nhất của từng kênh | Trưởng Marketing | Steward dữ liệu doanh thu | Trưởng Data Engineering | Không | tuan_bat_dau, kenh, doanh_thu_vnd, ty_le_ngan_sach_pct | du-lieu/sql/05_phan_bo_ngan_sach.sql |
-| tai_xe_ung_dung | Hồ sơ tài xế tự khai trong ứng dụng |  |  | Trưởng Data Engineering | Có |  | Ứng dụng tài xế |
-| tai_xe_ho_so | Hồ sơ tài xế đã đối chiếu giấy tờ |  |  | Trưởng Data Engineering | Có |  | Nhóm Quản lý tài xế |
-| tai_xe_thanh_toan | Thông tin nhận tiền của tài xế |  |  | Trưởng Data Engineering | Có |  | Hệ thống thanh toán |
+| tai_xe_ung_dung | Hồ sơ tài xế tự khai trong ứng dụng | Trưởng khối Vận hành | Steward dữ liệu tài xế | Trưởng Data Engineering | Có | tai_xe_id, ho_ten, so_dien_thoai, bien_so_xe | Ứng dụng tài xế |
+| tai_xe_ho_so | Hồ sơ tài xế đã đối chiếu giấy tờ | Trưởng khối Vận hành | Steward dữ liệu tài xế | Trưởng Data Engineering | Có | tai_xe_id, ho_ten, so_dien_thoai, bien_so_xe | Nhóm Quản lý tài xế |
+| tai_xe_thanh_toan | Thông tin nhận tiền của tài xế | Trưởng khối Tài chính | Steward dữ liệu tài xế | Trưởng Data Engineering | Có | tai_xe_id, ho_ten, so_dien_thoai, tai_khoan_nhan_tien | Hệ thống thanh toán |
 
 Cột CDE: ghi tên các cột là phần tử dữ liệu trọng yếu (sai thì ảnh hưởng lớn, hoặc vào báo cáo quan trọng), ví dụ `gia_cuoc_vnd`.
