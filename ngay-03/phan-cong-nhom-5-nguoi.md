@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|
 | **Vị trí 1** | | Kỹ thuật 1 | `capstone/catalog/lineage-tu-dong.md`, `capstone/van-hanh/charter-v0.md`, `capstone/van-hanh/muc-truong-thanh.md`, Câu 1/2/4 `ngay-03/lab-catalog.md` | Chạy `check_setup.py`, `chay_pipeline.py`, `lineage.py --tac-dong thanh_toan` và `--ghi`; đối chiếu lineage; chạy `py -m labkit` và đẩy lên `main`. | Chạy lại `lineage.py --ghi`, cập nhật `charter-v0.md` và `muc-truong-thanh.md`, kiểm tra đạt `py -m labkit --ngay-4`. |
 | **Vị trí 2** | | Kỹ thuật 2 | `du-lieu/sql/*` (chỉ đọc để điều tra), Câu 3 `ngay-03/lab-catalog.md` | Đọc `du-lieu/sql/01..05` và `phan-tich/`; đối chiếu `du-lieu/raw/*.csv` tìm bằng chứng phân biệt lỗi dữ liệu vs dao động thật; giữ SQL gốc sạch trước khi nộp. | Rà dữ liệu 3 bảng `tai_xe_*` và các mã trùng `-B` làm bằng chứng cho `golden-record-tai-xe.md`. |
-| **Vị trí 3** | | Nghiệp vụ 1 | `capstone/thuat-ngu.md`, `capstone/catalog/hop-dong-chuyen-di.md` | Viết 2 thuật ngữ ("Chuyến hoàn thành", "Doanh thu theo kênh") và hợp đồng `chuyen_di` có đơn vị, ngưỡng số, số ngày báo trước, đủ 4 bên dùng. | Mở rộng `capstone/thuat-ngu.md` lên tối thiểu 10 thuật ngữ đạt chuẩn và bỏ toàn bộ tag `[AI, chưa duyệt]`. |
+| **Vị trí 3** | double-n-021 | Nghiệp vụ 1 | `capstone/thuat-ngu.md`, `capstone/catalog/hop-dong-chuyen-di.md` | Viết 2 thuật ngữ ("Chuyến hoàn thành", "Doanh thu theo kênh") và hợp đồng `chuyen_di` có đơn vị, ngưỡng số, số ngày báo trước, đủ 4 bên dùng. | Mở rộng `capstone/thuat-ngu.md` lên tối thiểu 10 thuật ngữ đạt chuẩn và bỏ toàn bộ tag `[AI, chưa duyệt]`. |
 | **Vị trí 4** | | Nghiệp vụ 2 | `capstone/catalog/README.md`, `capstone/catalog/lineage-doanh-thu-theo-kenh.md`, `capstone/catalog/golden-record-tai-xe.md` | Điền >= 8 dòng đường đi doanh thu trong Catalog (Owner nghiệp vụ, PII `Có`/`Không`, CDE); vẽ Mermaid lineage tay + bảng biến đổi + phân tích tác động. | Hoàn thiện đủ 11 dòng Catalog (gồm 3 bảng `tai_xe_*`) và hoàn thành `capstone/catalog/golden-record-tai-xe.md`. |
 | **Vị trí 5** | | Quan sát viên & Điều phối | `ngay-03/lab-catalog.md` (Phân công & Phiếu chấm), `ngay-03/ca-{1,2,3}-*.md`, `TEAM.md` | Giữ nhịp 45 phút theo `CHECKPOINTS.md`, kiểm soát 3 lỗi cấm `RUBRIC.md`, chấm điểm `0`/`10`/`20`, gom 3 file ca thảo luận và điều phối Demo 2 phút. | Rà soát tổng thể 9 file nhóm đạt chuẩn `RUBRIC.md` trước khi chạy `py -m labkit --ngay-4`. |
 
@@ -48,7 +48,7 @@
 
 ### Vị trí 3 · Nghiệp vụ 1 (Business Glossary & Data Contract)
 
-**Người nhận (Tên GitHub):** 
+**Người nhận (Tên GitHub):** double-n-021
 
 | Bước | Khung giờ | Việc cần làm chi tiết | File / Lệnh thao tác | Đầu ra bàn giao |
 |---:|---|---|---|---|
@@ -97,8 +97,8 @@
 
 | File cần nộp | Vị trí phụ trách | Người phụ trách (Tên GitHub) | Người phối hợp / Review | Nhánh đề xuất (nếu tách nhánh) | Yêu cầu bắt buộc của `labkit` |
 |---|---|---|---|---|---|
-| `capstone/thuat-ngu.md` | Vị trí 3 | | Vị trí 2, Vị trí 5 | `feat/glossary-contract` | >= 2 thuật ngữ; đủ Sự kiện, Khoảng thời gian, Nguồn, Steward, Người duyệt (không ghi "hội đồng"). |
-| `capstone/catalog/hop-dong-chuyen-di.md` | Vị trí 3 | | Vị trí 4, Vị trí 5 | `feat/glossary-contract` | Owner nghiệp vụ; đủ ý nghĩa 9 trường; ngưỡng chất lượng chứa chữ số; `Báo trước (ngày)` là con số; đủ 4 bên dùng. |
+| `capstone/thuat-ngu.md` | Vị trí 3 | double-n-021 | Vị trí 2, Vị trí 5 | `feat/glossary-contract` | >= 2 thuật ngữ; đủ Sự kiện, Khoảng thời gian, Nguồn, Steward, Người duyệt (không ghi "hội đồng"). |
+| `capstone/catalog/hop-dong-chuyen-di.md` | Vị trí 3 | double-n-021 | Vị trí 4, Vị trí 5 | `feat/glossary-contract` | Owner nghiệp vụ; đủ ý nghĩa 9 trường; ngưỡng chất lượng chứa chữ số; `Báo trước (ngày)` là con số; đủ 4 bên dùng. |
 | `capstone/catalog/README.md` | Vị trí 4 | | Vị trí 3, Vị trí 5 | `feat/catalog-lineage-tay` | Không xóa 11 dòng gốc; cuối buổi >= 8 dòng đường đi doanh thu có Owner nghiệp vụ; PII chỉ ghi `Có` hoặc `Không`. |
 | `capstone/catalog/lineage-doanh-thu-theo-kenh.md` | Vị trí 4 | | Vị trí 1, Vị trí 2 | `feat/catalog-lineage-tay` | >= 3 cạnh Mermaid khớp tên trong Catalog; đủ bảng Bước; không còn `(chưa ...)` ở Phân tích tác động; có gạch đầu dòng kết quả kỹ thuật. |
 | `ngay-03/lab-catalog.md` | Vị trí 5 | | Vị trí 1, Vị trí 2 | `feat/lab-catalog-ca` | Đủ bảng Phân công; đủ 4 câu kỹ thuật dạng bullet; điểm từng tiêu chí là `0`/`10`/`20`, dòng `Tổng` dạng `X/100`. |
@@ -111,7 +111,7 @@
 
 | Đầu việc / File | Vị trí phụ trách | Người phụ trách (Tên GitHub) | Người phối hợp | Yêu cầu bắt buộc của `labkit --ngay-4` & `RUBRIC.md` |
 |---|---|---|---|---|
-| `capstone/thuat-ngu.md` | Vị trí 3 | | Vị trí 4 | Mở rộng lên **tối thiểu 10 thuật ngữ** đủ mọi cột, bỏ hết `[AI, chưa duyệt]`. |
+| `capstone/thuat-ngu.md` | Vị trí 3 | double-n-021 | Vị trí 4 | Mở rộng lên **tối thiểu 10 thuật ngữ** đủ mọi cột, bỏ hết `[AI, chưa duyệt]`. |
 | `capstone/catalog/README.md` | Vị trí 4 | | Vị trí 3, Vị trí 2 | Hoàn thiện **đủ 11/11 dòng** (bao gồm 3 dòng `tai_xe_ung_dung`, `tai_xe_ho_so`, `tai_xe_thanh_toan`). |
 | `capstone/catalog/golden-record-tai-xe.md` | Vị trí 4 | | Vị trí 2 | Có Owner nghiệp vụ, Steward; mỗi trường có 2 nguồn ưu tiên khác nhau + luật mâu thuẫn + luật gộp mã trùng `-B`. |
 | `capstone/catalog/lineage-tu-dong.md` | Vị trí 1 | | Vị trí 4 | Sinh bằng `py scripts/lineage.py --ghi` từ SQL gốc; ghi >= 1 điểm khác biệt với lineage vẽ tay kèm lý do. |

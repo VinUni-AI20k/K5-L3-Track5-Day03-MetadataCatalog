@@ -2,14 +2,14 @@
 
 > Ví dụ hư cấu ở CaseCo. Ghi chép của nhóm trong giờ lab, xuất từ trang lab-ngay-3.html.
 
-**Nhóm:** 
-**Ngày:** 
+**Nhóm:** NhungAnhChang3ChanPlus
+**Ngày:** 2026-12-02
 
 ## Phân công
 
 | Mảng | Người làm |
 | --- | --- |
-| Nghiệp vụ: thuật ngữ, catalog, golden record | |
+| Nghiệp vụ: thuật ngữ, catalog, golden record | @double-n-021 |
 | Kỹ thuật: chạy pipeline, lineage tự động, tìm lỗi | |
 
 ## Câu hỏi kỹ thuật
