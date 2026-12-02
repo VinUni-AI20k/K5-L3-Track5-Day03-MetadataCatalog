@@ -484,6 +484,66 @@ let S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){S={};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function g(k,d){return S[k]==null?(d==null?'':d):S[k];}
+const PREFILL={
+  nhom:'NhungAnhChang3ChanPlus',
+  ngay:'2026-12-02',
+  t3on:true,
+  't1.ten':'Chuyến hoàn thành',
+  't1.dn':'Chuyến đặt xe mà tài xế đã bấm kết thúc chuyến trên ứng dụng đặt xe (trang_thai = hoan_thanh), ghi nhận theo thời điểm kết thúc chuyến trong kỳ báo cáo tuần từ bảng chuyen_di.',
+  't1.sk':'Tài xế bấm kết thúc chuyến và hệ thống ứng dụng ghi nhận trang_thai = hoan_thanh.',
+  't1.kt':'Theo mốc ket_thuc_luc (giờ Việt Nam), từ 00:00 Thứ Hai đến 23:59 Chủ nhật (hoặc theo ngày/tháng dương lịch tùy kỳ báo cáo).',
+  't1.ng':'chuyen_di',
+  't1.kh':'Chuyến có trang_thai = huy, chuyến đang diễn ra chưa có ket_thuc_luc, chuyến thử nghiệm nội bộ.',
+  't1.st':'stcd',
+  't1.du':'cthd',
+  't1.pb':'1.0.0',
+  't1.nh':'2026-12-02',
+  't2.ten':'Doanh thu theo kênh',
+  't2.dn':'Tổng số tiền thanh toán thành công (quy đổi thống nhất về đơn vị đồng Việt Nam - VNĐ) của các chuyến đã hoàn thành, cộng gộp theo ngày kết thúc chuyến và từng kênh (ung_dung, doi_tac, doanh_nghiep) từ bảng chuyen_di và thanh_toan.',
+  't2.sk':'Chuyến có trang_thai = hoan_thanh khớp với giao dịch có trang_thai = thanh_cong đã quy đổi đúng đơn vị VNĐ.',
+  't2.kt':'Theo ngày của mốc ket_thuc_luc (giờ Việt Nam), tổng hợp theo ngày và theo tuần từ 00:00 Thứ Hai đến 23:59 Chủ nhật.',
+  't2.ng':'doanh_thu_theo_kenh',
+  't2.kh':'Chuyến hủy, giao dịch thanh toán thất bại hoặc chờ xử lý, khoản hoàn tiền trong vòng 7 ngày kể từ thanh_toan_luc, tiền tip và giao dịch thử nghiệm.',
+  't2.st':'stdt',
+  't2.du':'cthd',
+  't2.pb':'1.0.0',
+  't2.nh':'2026-12-02',
+  't3.ten':'Chuyến đã thanh toán ròng',
+  't3.dn':'Chuyến có giao dịch thanh toán thành công trên hệ thống thanh toán và không phát sinh hoàn tiền trong vòng 7 ngày kể từ thời điểm thanh toán, tính theo mốc thanh_toan_luc trong kỳ báo cáo từ bảng thanh_toan.',
+  't3.sk':'Giao dịch ghi nhận trang_thai = thanh_cong và không bị hoàn tiền trong vòng 7 ngày sau khi thanh toán.',
+  't3.kt':'Theo mốc thanh_toan_luc (giờ Việt Nam), từ 00:00 Thứ Hai đến 23:59 Chủ nhật (cửa sổ loại trừ hoàn tiền: <= 7 ngày kể từ thanh_toan_luc).',
+  't3.ng':'thanh_toan',
+  't3.kh':'Giao dịch thất bại hoặc đang chờ xử lý, giao dịch bị hoàn tiền trong vòng 7 ngày kể từ thanh_toan_luc, giao dịch thử nghiệm nội bộ.',
+  't3.st':'stdt',
+  't3.du':'cthd',
+  't3.pb':'1.0.0',
+  't3.nh':'2026-12-02',
+  'hd.owner':'tkvh',
+  'hd.pb':'1.0.0',
+  'hd.ngay':'2026-12-02',
+  'hd.gia':'Giá cước chuyến đi tính bằng đồng Việt Nam (VNĐ), đã bao gồm cước quãng đường và phụ phí cao điểm theo biểu giá CaseCo; chưa bao gồm tiền tip và khoản khuyến mãi riêng của đối tác; chỉ phát sinh khi trang_thai là hoan_thanh',
+  'hd.q0.r':'Định danh chuyen_id duy nhất, không NULL và kenh, trang_thai thuộc danh mục hợp lệ',
+  'hd.q0.n':'100% duy nhất (0% NULL hoặc ngoài danh mục)',
+  'hd.q0.d':'Truy vấn SQL hằng đêm: COUNT(*) = COUNT(DISTINCT chuyen_id), kiểm tra kenh và trang_thai hợp lệ',
+  'hd.q1.r':'Đầy đủ và đúng miền giá trị gia_cuoc_vnd (10.000 đến 5.000.000 VNĐ) khi trang_thai = hoan_thanh',
+  'hd.q1.n':'>= 99,5% đầy đủ và >= 99,9% đúng miền VNĐ',
+  'hd.q1.d':'Truy vấn SQL và kiểm tra phân phối giá trị hằng đêm nhằm phát hiện sớm lỗi đơn vị tiền tệ',
+  'hd.q2.r':'Hợp lệ mốc thời gian (ket_thuc_luc >= dat_luc) và độ trễ nạp dữ liệu hằng ngày',
+  'hd.q2.n':'100% đúng thứ tự thời gian; sẵn sàng trước 01:00 T+1 (trễ <= 60 phút)',
+  'hd.q2.d':'Truy vấn SQL kiểm tra ket_thuc_luc < dat_luc = 0 và log hoàn tất ETL trước 01:00 giờ Việt Nam',
+  'hd.bt':'14',
+  'hd.kenh':'Kênh #data-contracts và email thông báo tới danh sách bên dùng',
+  'hd.duyet':'tkvh',
+  'hd.ben.tc.v':'Đối soát chuyến hoàn thành với bảng thanh_toan, tính doanh thu theo kênh và lập báo cáo tài chính',
+  'hd.ben.tc.n':'tktc',
+  'hd.ben.vh.v':'Theo dõi sản lượng chuyến hoàn thành, tỷ lệ hủy chuyến và điều phối năng lực tài xế',
+  'hd.ben.vh.n':'stcd',
+  'hd.ben.mk.v':'Đánh giá hiệu quả tăng trưởng theo kênh (ung_dung, doi_tac, doanh_nghiep) và phân bổ ngân sách tuần',
+  'hd.ben.mk.n':'mkt',
+  'hd.ben.pt.v':'Tạo bảng doanh_thu_theo_kenh, làm mới dashboard_doanh_thu sáng thứ Hai và phân tích biến động tuần',
+  'hd.ben.pt.n':'tnpt'
+};
+if(!S._cleared){Object.entries(PREFILL).forEach(([k,v])=>{if(S[k]==null||S[k]==='')S[k]=v;});}
 if(!S.ngay){const d=new Date();S.ngay=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 if(S['t1.ten']==null)S['t1.ten']='Chuyến hoàn thành';
 if(S['t2.ten']==null)S['t2.ten']='Doanh thu theo kênh';
@@ -882,7 +942,7 @@ document.addEventListener('click',async e=>{
     $('#msg-'+ex[0]).textContent=ok?'Đã chép.':'Không chép được: bôi đen khối trên rồi chép tay.';}
   if(d){const ex=EXPORTS.find(x=>x[0]===d.dataset.dl);const b=new Blob([ex[2]()],{type:'text/markdown;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=ex[1]().split('/').pop();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 });
-$('#clearAll').addEventListener('click',()=>{if(!confirm('Xóa toàn bộ nháp của nhóm trên trình duyệt này?'))return;S={};save();location.reload();});
+$('#clearAll').addEventListener('click',()=>{if(!confirm('Xóa toàn bộ nháp của nhóm trên trình duyệt này?'))return;S={_cleared:true};save();location.reload();});
 
 /* ---------------- đồng hồ ---------------- */
 function fmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
